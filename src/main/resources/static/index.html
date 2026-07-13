@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northstar Bank | Banking Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">N</span><span>northstar<span class="brand-light"> bank</span></span></a>
+    <div class="nav-caption">MENU</div>
+    <button class="nav-link active" data-section="overview"><span>▦</span> Overview</button>
+    <button class="nav-link" data-section="accounts"><span>▤</span> Accounts</button>
+    <button class="nav-link" data-section="transactions"><span>↗</span> Transactions</button>
+    <div class="sidebar-bottom">
+      <div class="secure-note"><span class="secure-dot"></span><div><b>Banking workspace</b><small>Connected to your local API</small></div></div>
+      <small class="text-secondary">Personal banking dashboard</small>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div><div class="eyebrow">PERSONAL BANKING</div><h1 id="page-title">Overview</h1></div>
+      <div class="top-actions"><span class="api-status" id="api-status"><i></i> Checking API</span><div class="avatar">NB</div></div>
+    </header>
+
+    <section id="overview-section" class="page-section">
+      <div class="welcome-row"><div><h2>Welcome back</h2><p>Here’s your banking snapshot.</p></div><button class="btn btn-primary" data-open="create-account">＋ Open an account</button></div>
+      <div class="stat-grid">
+        <article class="stat-card balance-card"><div class="stat-label">TOTAL BALANCE</div><div class="stat-value" id="total-balance">₹0.00</div><div class="stat-foot">Across all loaded accounts</div><div class="stat-icon">₹</div></article>
+        <article class="stat-card"><div class="stat-label">TOTAL ACCOUNTS</div><div class="stat-value" id="total-accounts">0</div><div class="stat-foot">Accounts registered</div><div class="stat-icon pale">▤</div></article>
+        <article class="stat-card"><div class="stat-label">RECENT ACTIVITY</div><div class="stat-value" id="transaction-count">0</div><div class="stat-foot">Transactions for selected account</div><div class="stat-icon pale">↗</div></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-heading"><div><h3>Your accounts</h3><p>Select an account to manage it</p></div><button class="text-button" data-section="accounts">View all →</button></div><div id="account-preview" class="account-list"><div class="empty-state">Loading accounts…</div></div></article>
+        <article class="panel quick-panel"><div class="panel-heading"><div><h3>Quick actions</h3><p>Manage your money</p></div></div>
+          <button class="action-tile" data-open="deposit"><span class="action-icon green">＋</span><span><b>Deposit money</b><small>Add funds to an account</small></span><span class="tile-arrow">→</span></button>
+          <button class="action-tile" data-open="withdraw"><span class="action-icon orange">↗</span><span><b>Withdraw money</b><small>Take money out</small></span><span class="tile-arrow">→</span></button>
+          <button class="action-tile" data-open="transfer"><span class="action-icon blue">⇄</span><span><b>Transfer money</b><small>Send to another account</small></span><span class="tile-arrow">→</span></button>
+        </article>
+      </div>
+      <article class="panel mt-4"><div class="panel-heading"><div><h3>Recent transactions</h3><p>Latest activity for the selected account</p></div><button class="text-button" data-section="transactions">All transactions →</button></div><div id="recent-transactions"><div class="empty-state">Select an account to view transactions.</div></div></article>
+    </section>
+
+    <section id="accounts-section" class="page-section d-none">
+      <div class="welcome-row"><div><h2>Account directory</h2><p>All customer accounts in your banking system.</p></div><button class="btn btn-primary" data-open="create-account">＋ Create account</button></div>
+      <article class="panel"><div id="accounts-table"></div></article>
+    </section>
+
+    <section id="transactions-section" class="page-section d-none">
+      <div class="welcome-row"><div><h2>Transaction history</h2><p>Choose an account to inspect its activity.</p></div>
+        <select id="transaction-account" class="form-select account-select"><option value="">Select account</option></select>
+      </div>
+      <article class="panel"><div id="transactions-table"><div class="empty-state">Select an account to load transactions.</div></div></article>
+    </section>
+    <footer>Northstar Bank · Demo interface connected to your Spring Boot backend</footer>
+  </main>
+</div>
+
+<div class="modal fade" id="bankModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><div><div class="eyebrow">BANKING ACTION</div><h3 class="modal-title" id="modal-title">Action</h3></div><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body"><form id="bank-form"><div id="modal-fields"></div><div class="form-error" id="form-error"></div><button class="btn btn-primary w-100 mt-3" id="submit-action" type="submit">Continue</button></form></div>
+  </div></div>
+</div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="app-toast" class="toast" role="alert"><div class="toast-body"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
